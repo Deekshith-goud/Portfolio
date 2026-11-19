@@ -149,10 +149,8 @@ export default function Navbar() {
                     assets="/characters/moon-astronaut/manifest.json"
                     corner="top-left"
                     mountTarget={characterTarget}
-                    showThread={true}
-                    threadLength={65}
-                    threadColor="rgba(180, 130, 60, 0.85)"
-                    threadWidth={1.5}
+                    showThread={false}
+                    threadLength={0}
                     width={64}
                     offset={navOffsets}
                   />

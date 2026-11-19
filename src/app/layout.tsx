@@ -7,6 +7,8 @@ import Navbar from "@/components/global/Navbar";
 import Footer from "@/components/global/Footer";
 import Loader from "@/components/global/Loader";
 import ExitIntentPopup from "@/components/global/ExitIntentPopup";
+import ClickSound from "@/components/global/ClickSound";
+import ClickEffect from "@/components/global/ClickEffect";
 import { Providers } from "./providers";
 import { umamiSiteId } from "@/sanity/lib/env.api";
 const inter = localFont({
@@ -62,6 +64,8 @@ export default function RootLayout({
       >
         <Providers>
           <div className="fixed inset-0 z-[-1] pointer-events-none bg-[url('/images/noise.png')] dark:bg-[url('/images/noise-dark.png')] opacity-100 dark:opacity-[0.10]" />
+          <ClickSound />
+          <ClickEffect />
           <Loader />
           <Navbar />
           <ExitIntentPopup />

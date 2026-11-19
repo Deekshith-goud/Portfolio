@@ -1,14 +1,14 @@
 {
   "character": {
     "name": "Moon Astronaut",
-    "description": "An astronaut sitting on a crescent moon"
+    "description": "An astronaut sitting on a crescent moon hanging from its rope"
   },
   "main": {
     "file": "moon-astronaut.webp",
-    "width": 542,
-    "height": 656,
+    "width": 625,
+    "height": 1235,
     "anchorPoint": {
-      "x": 0.5,
+      "x": 0.4856,
       "y": 0
     }
   }
