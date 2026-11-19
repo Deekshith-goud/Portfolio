@@ -85,8 +85,8 @@ export default function ClickEffect() {
     };
 
     const handlePointerDown = (e: PointerEvent) => {
-      // Only trigger on primary left click
-      if (e.button !== 0) return;
+      // Only trigger on primary left click and ignore touch screen swipes
+      if (e.button !== 0 || e.pointerType === "touch") return;
 
       burstsRef.current.push({
         x: e.clientX,

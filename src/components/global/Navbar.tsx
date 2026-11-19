@@ -12,6 +12,7 @@ import Magnetic from "./Magnetic";
 
 import SignatureNavLogo from "./SignatureNavLogo";
 import MobileDock from "./MobileDock";
+import SoundToggle from "./SoundToggle";
 import { HangingCharacterWidget } from "swingly/react";
 
 const data = [
@@ -214,7 +215,8 @@ export default function Navbar() {
               </ul>
             </nav>
 
-            <div className="flex items-center gap-x-4">
+            <div className="flex items-center gap-x-2.5">
+              <SoundToggle />
               <Theme />
               {/* Hiding old burger menu for now */}
               {/* <MobileMenu /> */}

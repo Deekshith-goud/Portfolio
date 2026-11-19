@@ -5,9 +5,25 @@ import { useEffect, useRef } from "react";
 export default function ClickSound() {
   const audioContextRef = useRef<AudioContext | null>(null);
   const audioBufferRef = useRef<AudioBuffer | null>(null);
+  const isEnabledRef = useRef<boolean>(true);
 
   useEffect(() => {
     let isCancelled = false;
+
+    // Check localStorage sound preference
+    const saved = localStorage.getItem("portfolio_sound_enabled");
+    if (saved !== null) {
+      isEnabledRef.current = saved === "true";
+    }
+
+    const handleSoundChange = (e: Event) => {
+      const customEvent = e as CustomEvent<boolean>;
+      if (typeof customEvent.detail === "boolean") {
+        isEnabledRef.current = customEvent.detail;
+      }
+    };
+
+    window.addEventListener("portfolio-sound-change", handleSoundChange);
 
     const loadSound = async () => {
       try {
@@ -35,8 +51,8 @@ export default function ClickSound() {
     loadSound();
 
     const playClick = (e: PointerEvent) => {
-      // Only trigger on primary left click
-      if (e.button !== 0) return;
+      // Ignore non-primary clicks and touch screen drag/swipes
+      if (e.button !== 0 || e.pointerType === "touch" || !isEnabledRef.current) return;
 
       const ctx = audioContextRef.current;
       const buffer = audioBufferRef.current;
@@ -80,6 +96,7 @@ export default function ClickSound() {
 
     return () => {
       isCancelled = true;
+      window.removeEventListener("portfolio-sound-change", handleSoundChange);
       window.removeEventListener("pointerdown", playClick, { capture: true });
       if (audioContextRef.current && audioContextRef.current.state !== "closed") {
         audioContextRef.current.close().catch(() => {});
