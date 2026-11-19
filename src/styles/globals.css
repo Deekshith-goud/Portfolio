@@ -5,6 +5,50 @@
 
 html {
   scroll-behavior: smooth;
+  cursor: url('/cursors/Normal.cur') 6 4, url('/cursors/Normal.png') 6 4, auto;
+}
+
+body {
+  cursor: url('/cursors/Normal.cur') 6 4, url('/cursors/Normal.png') 6 4, auto;
+}
+
+*,
+*::before,
+*::after {
+  cursor: url('/cursors/Normal.cur') 6 4, url('/cursors/Normal.png') 6 4, auto;
+}
+
+.cursor-default,
+.cursor-auto {
+  cursor: url('/cursors/Normal.cur') 6 4, url('/cursors/Normal.png') 6 4, auto !important;
+}
+
+a,
+a *,
+button,
+button *,
+[role="button"],
+[role="button"] *,
+.cursor-pointer,
+.cursor-pointer *,
+select,
+summary {
+  cursor: url('/cursors/Link.cur') 12 5, url('/cursors/Link.png') 12 5, pointer !important;
+}
+
+input,
+textarea,
+[contenteditable="true"],
+.cursor-text,
+.cursor-text * {
+  cursor: url('/cursors/Text.cur') 16 15, url('/cursors/Text.png') 16 15, text !important;
+}
+
+.cursor-not-allowed,
+.cursor-not-allowed *,
+:disabled,
+[aria-disabled="true"] {
+  cursor: url('/cursors/NotAllowed.cur') 6 4, url('/cursors/NotAllowed.png') 6 4, not-allowed !important;
 }
 
 * {
