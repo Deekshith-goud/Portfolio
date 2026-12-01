@@ -144,7 +144,7 @@ export default function HeroSvg() {
               width="100%"
               height="100%"
               title="3D Spline Glass Design"
-              className="w-full h-full"
+              className="w-full h-full pointer-events-none"
               loading="lazy"
               style={{
                 colorScheme: "light",

@@ -42,7 +42,7 @@ export default function Navbar() {
   const pathname = usePathname();
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const headerRef = useRef<HTMLElement>(null);
-  const anchorRef = useRef<HTMLDivElement>(null);
+  const anchorRef = useRef<HTMLDivElement | null>(null);
   const [characterTarget, setCharacterTarget] = useState<HTMLElement | null>(null);
   const [navOffsets, setNavOffsets] = useState({ x: -85, y: 59 });
 
